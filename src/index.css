@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito Variable", ui-rounded, system-ui, sans-serif;
+  --color-ink: #14524f;
+  --color-ink-soft: #4a8680;
+  --color-mint: #d8f3e8;
+  --color-go-red: #ee4b43;
+  --color-hp: #5fd08a;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--color-ink);
+  background:
+    radial-gradient(48rem 26rem at 8% -6%, #b4ead6 0, transparent 62%),
+    radial-gradient(44rem 26rem at 100% 6%, #bfe5f6 0, transparent 58%),
+    repeating-linear-gradient(115deg, transparent 0 150px, rgb(255 255 255 / 0.38) 150px 160px),
+    linear-gradient(#d8f3e8, #ecf9f2);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: #9ee3c7;
+}
+
+@keyframes sheet {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes wobble {
+  0% { transform: rotate(0); }
+  20% { transform: rotate(-22deg); }
+  45% { transform: rotate(18deg); }
+  70% { transform: rotate(-10deg); }
+  100% { transform: rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
